@@ -1,1 +1,8 @@
-<p>badge-statut works!</p>
+<span
+  class="badge"
+  [ngClass]="{
+    'a-jour': statut() === 'À jour',
+    'en-retard': statut() === 'En retard',
+    'inactif': statut() === 'Inactif'
+  }"
+>{{ statut() }}</span>

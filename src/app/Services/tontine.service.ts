@@ -6,6 +6,7 @@ import { DonneesTontine } from '../modeles/donnees-tontine.model';
 import { StockageService } from './stockage.service';
 import { creerDonneesExemple } from './donnees-exemple';
 import { estDonneesTontine } from './validation-donnees';
+import { StatutMembre } from '../modeles/statut-membre.model';
 
 export type NouveauMembre = Omit<Membre, 'id'>;
 export type NouvelleCotisation = Omit<Cotisation, 'id' | 'numeroTour'>;
@@ -41,6 +42,9 @@ export class TontineService {
   // ───────── 2. VALEURS CALCULÉES ─────────
   readonly membresActifs = computed<Membre[]>(() =>
     this._membres().filter((m) => m.actif)
+  );
+  readonly cotisationsTriees = computed<Cotisation[]>(() =>
+    [...this._cotisations()].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id)
   );
 
   readonly tours = computed<Tour[]>(() =>
@@ -98,8 +102,21 @@ export class TontineService {
     return this._membres().find((m) => m.id === id);
   }
 
+
   estEnRetard(membreId: number): boolean {
     return this.membresEnRetard().some((m) => m.id === membreId);
+  }
+  statutDe(membre: Membre): StatutMembre {
+    if (!membre.actif) return 'Inactif';
+    return this.estEnRetard(membre.id) ? 'En retard' : 'À jour';
+  }
+
+  cotisationsDe(membreId: number): Cotisation[] {
+    return this.cotisationsTriees().filter((c) => c.membreId === membreId);
+  }
+
+  totalVerseDe(membreId: number): number {
+    return this.cotisationsDe(membreId).reduce((total, c) => total + c.montant, 0);
   }
 
   ordreEstDisponible(ordre: number, idAIgnorer?: number): boolean {

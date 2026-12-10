@@ -1,0 +1,1 @@
+export type StatutMembre = 'À jour' | 'En retard' | 'Inactif';

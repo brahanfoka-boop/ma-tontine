@@ -1,1 +1,50 @@
-<p>liste-membres works!</p>
+<div class="entete">
+  <h1>Membres</h1>
+  <a routerLink="/membres/nouveau" class="bouton">+ Ajouter un membre</a>
+</div>
+
+<input
+  #champRecherche
+  type="search"
+  class="recherche"
+  placeholder="Rechercher par nom…"
+  [value]="recherche()"
+  (input)="recherche.set(champRecherche.value)"
+/>
+
+<div class="tableau-conteneur">
+  <table>
+    <thead>
+      <tr>
+        <th>Ordre</th>
+        <th>Nom</th>
+        <th>Téléphone</th>
+        <th>Cotisation</th>
+        <th>Statut</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (ligne of lignes(); track ligne.membre.id) {
+        <tr>
+          <td>{{ ligne.membre.ordrePassage }}</td>
+          <td>{{ ligne.membre.nomComplet }}</td>
+          <td>{{ ligne.membre.telephone }}</td>
+          <td>{{ ligne.membre.montantCotisation | number }} FCFA</td>
+          <td><app-badge-statut [statut]="ligne.statut" /></td>
+          <td><a [routerLink]="['/membres', ligne.membre.id]">Voir la fiche →</a></td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="vide">
+            @if (aucunMembre()) {
+              Aucun membre pour l'instant. Commencez par en ajouter un.
+            } @else {
+              Aucun membre ne correspond à « {{ recherche() }} ».
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

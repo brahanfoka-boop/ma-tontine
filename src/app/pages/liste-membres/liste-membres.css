@@ -1,0 +1,39 @@
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.bouton {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background: #1b1b1b;
+  color: #fff;
+  text-decoration: none;
+}
+.recherche {
+  width: 100%;
+  padding: 0.6rem;
+  margin: 1rem 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+.tableau-conteneur {
+  overflow-x: auto; /* défilement horizontal sur téléphone */
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+.vide {
+  text-align: center;
+  color: #777;
+  padding: 2rem;
+}

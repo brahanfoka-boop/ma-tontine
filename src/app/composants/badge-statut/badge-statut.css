@@ -1,0 +1,11 @@
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.a-jour { background: #d9f5e5; color: #11663a; }
+.en-retard { background: #fde0e0; color: #a11a1a; }
+.inactif { background: #e6e6e6; color: #555; }

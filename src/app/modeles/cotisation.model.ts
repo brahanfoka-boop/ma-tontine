@@ -1,4 +1,4 @@
-import { ModePaiement } from './mode-paiement';
+import { ModePaiement } from './mode-paiement.model';
 
 export interface Cotisation {
   readonly id: number;

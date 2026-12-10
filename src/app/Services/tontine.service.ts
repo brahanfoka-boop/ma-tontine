@@ -1,23 +1,42 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Membre } from '../modeles/membre.model';
 import { Cotisation } from '../modeles/cotisation.model';
 import { Tour } from '../modeles/tour.model';
-import { COTISATIONS_EXEMPLE, MEMBRES_EXEMPLE } from './donnees-exemple';
+import { DonneesTontine } from '../modeles/donnees-tontine.model';
+import { StockageService } from './stockage.service';
+import { creerDonneesExemple } from './donnees-exemple';
+import { estDonneesTontine } from './validation-donnees';
 
 export type NouveauMembre = Omit<Membre, 'id'>;
 export type NouvelleCotisation = Omit<Cotisation, 'id' | 'numeroTour'>;
 
+const CLE_STOCKAGE = 'ma-tontine:donnees'; // NOUVEAU : clé unique préfixée
+
 @Injectable({ providedIn: 'root' })
 export class TontineService {
-  // ───────── 1. ÉTATS (privés, modifiables uniquement ici) ─────────
-  private readonly _membres = signal<Membre[]>([...MEMBRES_EXEMPLE]);
-  private readonly _cotisations = signal<Cotisation[]>([...COTISATIONS_EXEMPLE]);
-  private readonly _numeroTourCourant = signal<number>(1);
+  private readonly stockage = inject(StockageService); // NOUVEAU
+  private readonly donneesInitiales: DonneesTontine = this.chargerDonnees(); // NOUVEAU
 
-  // Exposés à l'extérieur en lecture seule
+  // ───────── 1. ÉTATS ─────────
+  private readonly _membres = signal<Membre[]>(this.donneesInitiales.membres);
+  private readonly _cotisations = signal<Cotisation[]>(this.donneesInitiales.cotisations);
+  private readonly _numeroTourCourant = signal<number>(this.donneesInitiales.numeroTourCourant);
+
   readonly membres = this._membres.asReadonly();
   readonly cotisations = this._cotisations.asReadonly();
   readonly numeroTourCourant = this._numeroTourCourant.asReadonly();
+
+  // NOUVEAU : sauvegarde automatique à chaque changement
+  constructor() {
+    effect(() => {
+      const donnees: DonneesTontine = {
+        membres: this._membres(),
+        cotisations: this._cotisations(),
+        numeroTourCourant: this._numeroTourCourant(),
+      };
+      this.stockage.ecrire(CLE_STOCKAGE, donnees);
+    });
+  }
 
   // ───────── 2. VALEURS CALCULÉES ─────────
   readonly membresActifs = computed<Membre[]>(() =>
@@ -118,6 +137,20 @@ export class TontineService {
     if (!this.tourPeutEtreCloture()) return false;
     this._numeroTourCourant.update((n) => n + 1);
     return true;
+  }
+
+  // NOUVEAU : retour aux données d'exemple
+  reinitialiser(): void {
+    const exemple = creerDonneesExemple();
+    this._membres.set(exemple.membres);
+    this._cotisations.set(exemple.cotisations);
+    this._numeroTourCourant.set(exemple.numeroTourCourant);
+  }
+
+  // NOUVEAU : lecture au démarrage, avec repli si absent ou corrompu
+  private chargerDonnees(): DonneesTontine {
+    const brut: unknown = this.stockage.lire(CLE_STOCKAGE);
+    return estDonneesTontine(brut) ? brut : creerDonneesExemple();
   }
 
   private prochainId(liste: readonly { id: number }[]): number {

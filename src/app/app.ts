@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
+import { inject } from '@angular/core';
+import { TontineService } from './Services/tontine.service';
 
 @Component({
  imports: [RouterOutlet, ], 
@@ -8,4 +9,6 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css',
   templateUrl:  './app.html',
 })
-export class App {}
+export class App {
+  private readonly tontine = inject(TontineService);
+}

@@ -1,1 +1,8 @@
-<p>fiche-membre works!</p>
+@if (membre(); as m) {
+  <h1>{{ m.nomComplet }}</h1>
+  <p>Téléphone : {{ m.telephone }}</p>
+} @else {
+  <h1>Membre introuvable</h1>
+  <p>Aucun membre ne correspond à cet identifiant.</p>
+  <a routerLink="/membres">← Retour à la liste</a>
+}

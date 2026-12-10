@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-page-introuvable',
-  styleUrl: './page-introuvable.css',
+  imports: [RouterLink],
   templateUrl: './page-introuvable.html',
+  styleUrl: './page-introuvable.css',
 })
 export class PageIntrouvable {}

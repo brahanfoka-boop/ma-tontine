@@ -1,1 +1,29 @@
-<p>tours works!</p>
+<h1>Calendrier des tours</h1>
+
+<ol class="tours">
+  @for (ligne of lignes(); track ligne.numero) {
+    <li
+      class="tour"
+      [ngClass]="{
+        'passe': ligne.etat === 'passe',
+        'en-cours': ligne.etat === 'en-cours',
+        'a-venir': ligne.etat === 'a-venir'
+      }"
+    >
+      <span class="numero">Tour {{ ligne.numero }}</span>
+      <span>{{ ligne.beneficiaire }}</span>
+      <span>{{ ligne.cagnotte | number }} FCFA</span>
+    </li>
+  } @empty {
+    <li class="vide">Aucun membre actif, donc aucun tour à afficher.</li>
+  }
+</ol>
+
+<div class="cloture">
+  <button type="button" [disabled]="!tontine.tourPeutEtreCloture()" (click)="cloturer()">
+    Clôturer le tour {{ tontine.numeroTourCourant() }}
+  </button>
+  @if (!tontine.tourPeutEtreCloture()) {
+    <p class="aide">Impossible de clôturer : {{ tontine.membresEnRetard().length }} membre(s) n'ont pas encore payé.</p>
+  }
+</div>

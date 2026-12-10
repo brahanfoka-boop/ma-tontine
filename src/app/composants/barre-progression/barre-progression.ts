@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-barre-progression',
-  styleUrl: './barre-progression.css',
   templateUrl: './barre-progression.html',
+  styleUrl: './barre-progression.css',
 })
-export class BarreProgression {}
+export class BarreProgression {
+  readonly pourcentage = input.required<number>();
+}

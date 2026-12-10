@@ -1,1 +1,47 @@
-<p>tableau-de-bord works!</p>
+<h1>Tableau de bord · Tour n° {{ tontine.numeroTourCourant() }}</h1>
+
+<div class="cartes">
+  <div class="carte">
+    <span class="libelle">Membres actifs</span>
+    <span class="valeur">{{ tontine.membresActifs().length }}</span>
+  </div>
+  <div class="carte">
+    <span class="libelle">Montant attendu</span>
+    <span class="valeur">{{ tontine.montantAttendu() | number }} FCFA</span>
+  </div>
+  <div class="carte">
+    <span class="libelle">Déjà collecté</span>
+    <span class="valeur">{{ tontine.montantCollecte() | number }} FCFA</span>
+  </div>
+  <div class="carte">
+    <span class="libelle">Reste à collecter</span>
+    <span class="valeur">{{ tontine.resteACollecter() | number }} FCFA</span>
+  </div>
+  <div class="carte">
+    <span class="libelle">Membres en retard</span>
+    <span class="valeur retard">{{ tontine.membresEnRetard().length }}</span>
+  </div>
+  <div class="carte">
+    <span class="libelle">Bénéficiaire du tour</span>
+    @if (tontine.prochainBeneficiaire(); as beneficiaire) {
+      <a class="valeur" [routerLink]="['/membres', beneficiaire.id]">{{ beneficiaire.nomComplet }}</a>
+    } @else {
+      <span class="valeur">Tous les tours sont terminés</span>
+    }
+  </div>
+</div>
+
+<section class="progression">
+  <h2>Progression de la collecte</h2>
+  <app-barre-progression [pourcentage]="tontine.pourcentageCollecte()" />
+</section>
+
+<section class="zone-danger">
+  @if (confirmationVisible()) {
+    <p><strong>Êtes-vous sûr ?</strong> Toutes les données seront remplacées par les données d'exemple.</p>
+    <button type="button" class="danger" (click)="confirmerReinitialisation()">Oui, réinitialiser</button>
+    <button type="button" (click)="annulerReinitialisation()">Annuler</button>
+  } @else {
+    <button type="button" (click)="demanderReinitialisation()">Réinitialiser les données</button>
+  }
+</section>

@@ -1,0 +1,64 @@
+.retour {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.infos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1rem;
+}
+.infos dt {
+  color: #666;
+}
+.infos dd {
+  margin: 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+.bouton {
+  padding: 0.5rem 1rem;
+  border: 1px solid #1b1b1b;
+  border-radius: 6px;
+  background: #1b1b1b;
+  color: #fff;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+.secondaire {
+  background: #fff;
+  color: #1b1b1b;
+}
+.historique {
+  list-style: none;
+  padding: 0;
+}
+.historique li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #eee;
+}
+.mode {
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.especes { background: #eef3e6; }
+.orange { background: #ffe8d1; }
+.mtn { background: #fff5c2; }
+.vide {
+  color: #777;
+}

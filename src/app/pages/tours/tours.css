@@ -1,0 +1,45 @@
+.tours {
+  list-style: none;
+  padding: 0;
+}
+.tour {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+}
+.numero {
+  font-weight: 700;
+}
+.passe {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.en-cours {
+  border: 2px solid #2e9e5b;
+  background: #eafaf0;
+  font-weight: 600;
+}
+.vide {
+  color: #777;
+}
+.cloture button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  background: #2e9e5b;
+  color: #fff;
+  cursor: pointer;
+}
+.cloture button:disabled {
+  background: #bbb;
+  cursor: not-allowed;
+}
+.aide {
+  color: #a11a1a;
+  font-size: 0.9rem;
+}

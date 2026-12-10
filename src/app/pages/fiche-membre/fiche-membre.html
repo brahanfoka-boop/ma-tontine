@@ -1,6 +1,45 @@
 @if (membre(); as m) {
-  <h1>{{ m.nomComplet }}</h1>
-  <p>Téléphone : {{ m.telephone }}</p>
+  <a routerLink="/membres" class="retour">← Retour à la liste</a>
+
+  <div class="entete">
+    <h1>{{ m.nomComplet }}</h1>
+    @if (statut(); as s) {
+      <app-badge-statut [statut]="s" />
+    }
+  </div>
+
+  <dl class="infos">
+    <dt>Téléphone</dt><dd>{{ m.telephone }}</dd>
+    <dt>Cotisation</dt><dd>{{ m.montantCotisation | number }} FCFA</dd>
+    <dt>Ordre de passage</dt><dd>{{ m.ordrePassage }}</dd>
+    <dt>Date d'entrée</dt><dd>{{ m.dateEntree | date: 'dd/MM/yyyy' }}</dd>
+    <dt>Total déjà versé</dt><dd><strong>{{ totalVerse() | number }} FCFA</strong></dd>
+  </dl>
+
+  <div class="actions">
+    <a [routerLink]="['/membres', m.id, 'modifier']" class="bouton">Modifier</a>
+    <button type="button" class="bouton secondaire" (click)="basculerActif()">
+      @if (m.actif) { Désactiver } @else { Réactiver }
+    </button>
+    <a routerLink="/cotisations" [queryParams]="{ membre: m.id }" class="bouton">Enregistrer une cotisation</a>
+  </div>
+
+  <h2>Historique des cotisations</h2>
+  <ul class="historique">
+    @for (c of historique(); track c.id) {
+      <li>
+        <span>{{ c.date | date: 'dd/MM/yyyy' }} · Tour {{ c.numeroTour }}</span>
+        <span>{{ c.montant | number }} FCFA</span>
+        @switch (c.mode) {
+          @case ('Espèces') { <span class="mode especes">💵 Espèces</span> }
+          @case ('Orange Money') { <span class="mode orange">🟠 Orange Money</span> }
+          @case ('MTN Mobile Money') { <span class="mode mtn">🟡 MTN MoMo</span> }
+        }
+      </li>
+    } @empty {
+      <li class="vide">Aucune cotisation enregistrée pour ce membre.</li>
+    }
+  </ul>
 } @else {
   <h1>Membre introuvable</h1>
   <p>Aucun membre ne correspond à cet identifiant.</p>

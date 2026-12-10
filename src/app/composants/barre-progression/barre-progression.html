@@ -1,1 +1,4 @@
-<p>barre-progression works!</p>
+<div class="barre" role="progressbar" [attr.aria-valuenow]="pourcentage()" aria-valuemin="0" aria-valuemax="100">
+  <div class="remplissage" [style.width.%]="pourcentage()"></div>
+</div>
+<p class="legende">{{ pourcentage() }} % collecté</p>

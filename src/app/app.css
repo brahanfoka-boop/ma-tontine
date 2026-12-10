@@ -1,0 +1,80 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    border: 2px solid red;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+section{
+    border: 2px solid black;
+    display: flex;
+    width: 50%;
+    border-radius: 10px;
+}
+.left{
+    border: 2px solid gray;
+    width: 50%;
+    padding: 80px 40px ;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
+}
+.right{
+    border: 2px solid green;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+     padding: 80px 40px ;
+      gap: 10px;
+}
+input{
+    padding: 4px 10px;
+    border: none;
+    background-color: rgba(234, 228, 228, 0.696);
+}
+.forgot{
+    text-align: center;
+}
+.button{
+    display: flex;
+    justify-content: center;
+}
+button{
+    padding: 8px 30px;
+    border-radius: 15px;
+    border: none;
+    background-color: orangered;
+    color: white;
+    text-transform: uppercase;
+    font-weight:bold ;
+}
+h1{
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+}
+h2{
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+}
+.btnz{
+    padding: 8px 30px;
+    border-radius: 15px;
+    border: none;
+    background-color: white;
+    color: black;
+    text-transform: uppercase;
+    font-weight:bold ;
+}
+p{
+
+}

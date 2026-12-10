@@ -1,3 +1,47 @@
-/* You can add global styles to this file, and also import other style files */
-
-@import 'tailwindcss';
+/* ===== les couleur de nexa ==== */
+:root {
+    --lilas : #cdcdff;
+    --menthe : #7be0a8;
+    --fond: #f7f5ff;
+    --encre: #1b1b1b;
+    --gris: #52525b;
+}
+/*==== Base de couleur de la page ====*/
+* {box-sizing: border-box;}
+body{
+     margin: 0;
+     background: var(--fond);
+     color: var(--encre);
+     font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+a {color: var(--encre);}
+button, input{font-family: inherit;}
+/* ===champ de saisies (class="field")=====*/
+.field{
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 2px solid var(--encre);
+    border-radius: 14px;  
+    background: #fff; 
+    font-size: 16px;
+}
+.field:focus {outline: 3px solid #5b3fd1; outline-offset: 2px;}
+/*=====Bouton vert menthe (class="btn")====*/
+.btn{
+    height: 52px;
+    padding: 0 28px; 
+    border: 2px solid var(--encre); 
+    border-radius: 14px; 
+    background: var(--menthe); 
+    font-size: 17px; 
+    font-weight: 700; 
+    box-shadow: 4px 4px 0 var(--encre); 
+    cursor: pointer;
+}
+.btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--encre); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+/* ===== Le logo en texte : nexa. ===== */
+.logo { font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+.logo span { color: var(--menthe); }
+@import ("tailwindcss");

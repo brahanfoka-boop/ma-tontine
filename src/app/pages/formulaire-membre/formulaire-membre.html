@@ -1,1 +1,91 @@
-<p>formulaire-membre works!</p>
+@if (estModification() && !membreEnModification()) {
+  <h1>Membre introuvable</h1>
+  <a routerLink="/membres">← Retour à la liste</a>
+} @else {
+  <h1>
+    @if (estModification()) { Modifier un membre } @else { Nouveau membre }
+  </h1>
+
+  <form #formulaire="ngForm" class="formulaire" (ngSubmit)="enregistrer(formulaire)">
+
+    <!-- Nom complet -->
+    <div class="groupe">
+      <label for="nomComplet">Nom complet</label>
+      <input id="nomComplet" name="nomComplet" type="text"
+        [(ngModel)]="modele.nomComplet" #nom="ngModel"
+        required minlength="3"
+        [ngClass]="{ 'champ-invalide': nom.invalid && nom.touched, 'champ-valide': nom.valid && nom.touched }" />
+      @if (nom.invalid && nom.touched) {
+        @if (nom.hasError('required')) {
+          <p class="erreur">Le nom est obligatoire.</p>
+        } @else if (nom.hasError('minlength')) {
+          <p class="erreur">Le nom doit contenir au moins 3 caractères.</p>
+        }
+      }
+    </div>
+
+    <!-- Téléphone -->
+    <div class="groupe">
+      <label for="telephone">Téléphone</label>
+      <input id="telephone" name="telephone" type="tel" placeholder="6XXXXXXXX"
+        [(ngModel)]="modele.telephone" #telephone="ngModel"
+        required pattern="6[0-9]{8}"
+        [ngClass]="{ 'champ-invalide': telephone.invalid && telephone.touched, 'champ-valide': telephone.valid && telephone.touched }" />
+      @if (telephone.invalid && telephone.touched) {
+        @if (telephone.hasError('required')) {
+          <p class="erreur">Le téléphone est obligatoire.</p>
+        } @else if (telephone.hasError('pattern')) {
+          <p class="erreur">Format invalide : 9 chiffres commençant par 6 (ex. 677123456).</p>
+        }
+      }
+    </div>
+
+    <!-- Montant de la cotisation -->
+    <div class="groupe">
+      <label for="montantCotisation">Montant de la cotisation (FCFA)</label>
+      <input id="montantCotisation" name="montantCotisation" type="number"
+        [(ngModel)]="modele.montantCotisation" #montant="ngModel"
+        required min="1000"
+        [ngClass]="{ 'champ-invalide': montant.invalid && montant.touched, 'champ-valide': montant.valid && montant.touched }" />
+      @if (montant.invalid && montant.touched) {
+        @if (montant.hasError('required')) {
+          <p class="erreur">Le montant est obligatoire.</p>
+        } @else if (montant.hasError('min')) {
+          <p class="erreur">Le montant minimum est de 1 000 FCFA.</p>
+        }
+      }
+    </div>
+
+    <!-- Ordre de passage -->
+    <div class="groupe">
+      <label for="ordrePassage">Ordre de passage</label>
+      <input id="ordrePassage" name="ordrePassage" type="number"
+        [(ngModel)]="modele.ordrePassage" #ordre="ngModel"
+        required min="1" pattern="[0-9]+" [appOrdreUnique]="idAIgnorer()"
+        [ngClass]="{ 'champ-invalide': ordre.invalid && ordre.touched, 'champ-valide': ordre.valid && ordre.touched }" />
+      @if (ordre.invalid && ordre.touched) {
+        @if (ordre.hasError('required')) {
+          <p class="erreur">L'ordre de passage est obligatoire.</p>
+        } @else if (ordre.hasError('min') || ordre.hasError('pattern')) {
+          <p class="erreur">L'ordre doit être un nombre entier à partir de 1.</p>
+        } @else if (ordre.hasError('ordrePris')) {
+          <p class="erreur">Cet ordre de passage est déjà pris par un autre membre.</p>
+        }
+      }
+    </div>
+
+    <!-- Date d'entrée -->
+    <div class="groupe">
+      <label for="dateEntree">Date d'entrée</label>
+      <input id="dateEntree" name="dateEntree" type="date"
+        [(ngModel)]="modele.dateEntree" #date="ngModel"
+        required
+        [ngClass]="{ 'champ-invalide': date.invalid && date.touched, 'champ-valide': date.valid && date.touched }" />
+      @if (date.invalid && date.touched) {
+        <p class="erreur">La date d'entrée est obligatoire.</p>
+      }
+    </div>
+
+    <button type="submit" class="bouton-principal" [disabled]="formulaire.invalid">Enregistrer</button>
+  </form>
+}

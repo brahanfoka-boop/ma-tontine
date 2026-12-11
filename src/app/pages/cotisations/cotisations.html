@@ -1,1 +1,71 @@
-<p>cotisations works!</p>
+<h1>Cotisations · Tour n° {{ tontine.numeroTourCourant() }}</h1>
+
+<form #formulaire="ngForm" class="formulaire" (ngSubmit)="enregistrer(formulaire)">
+
+  <div class="groupe">
+    <label for="membre">Membre</label>
+    <select id="membre" name="membreId"
+      [ngModel]="modele.membreId" (ngModelChange)="choisirMembre($event)" #membreChamp="ngModel"
+      required
+      [ngClass]="{ 'champ-invalide': membreChamp.invalid && membreChamp.touched, 'champ-valide': membreChamp.valid && membreChamp.touched }">
+      <option [ngValue]="null" disabled>— Choisir un membre —</option>
+      @for (m of tontine.membresActifs(); track m.id) {
+        <option [ngValue]="m.id">{{ m.nomComplet }}</option>
+      }
+    </select>
+    @if (membreChamp.invalid && membreChamp.touched) {
+      <p class="erreur">Choisissez un membre.</p>
+    }
+  </div>
+
+  <div class="groupe">
+    <label for="montant">Montant (FCFA)</label>
+    <input id="montant" name="montant" type="number"
+      [(ngModel)]="modele.montant" #montantChamp="ngModel"
+      required min="1"
+      [ngClass]="{ 'champ-invalide': montantChamp.invalid && montantChamp.touched, 'champ-valide': montantChamp.valid && montantChamp.touched }" />
+    @if (montantChamp.invalid && montantChamp.touched) {
+      @if (montantChamp.hasError('required')) {
+        <p class="erreur">Le montant est obligatoire.</p>
+      } @else if (montantChamp.hasError('min')) {
+        <p class="erreur">Le montant doit être positif.</p>
+      }
+    }
+  </div>
+
+  <div class="groupe">
+    <label for="date">Date</label>
+    <input id="date" name="date" type="date"
+      [(ngModel)]="modele.date" #dateChamp="ngModel"
+      required
+      [ngClass]="{ 'champ-invalide': dateChamp.invalid && dateChamp.touched, 'champ-valide': dateChamp.valid && dateChamp.touched }" />
+    @if (dateChamp.invalid && dateChamp.touched) {
+      <p class="erreur">La date est obligatoire.</p>
+    }
+  </div>
+
+  <div class="groupe">
+    <label for="mode">Mode de paiement</label>
+    <select id="mode" name="mode" [(ngModel)]="modele.mode" required>
+      @for (mode of modesPaiement; track mode) {
+        <option [ngValue]="mode">{{ mode }}</option>
+      }
+    </select>
+  </div>
+
+  <button type="submit" class="bouton-principal" [disabled]="formulaire.invalid">Enregistrer la cotisation</button>
+</form>
+
+<h2>Historique</h2>
+<ul class="historique">
+  @for (ligne of historique(); track ligne.cotisation.id) {
+    <li>
+      <span>{{ ligne.cotisation.date | date: 'dd/MM/yyyy' }}</span>
+      <strong>{{ ligne.nomMembre }}</strong>
+      <span>{{ ligne.cotisation.montant | number }} FCFA</span>
+      <span>{{ ligne.cotisation.mode }} · Tour {{ ligne.cotisation.numeroTour }}</span>
+    </li>
+  } @empty {
+    <li class="vide">Aucune cotisation enregistrée pour l'instant.</li>
+  }
+</ul>

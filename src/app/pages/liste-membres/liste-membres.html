@@ -5,11 +5,15 @@
 
 <input
   #champRecherche
+  id="recherche"
+  name="recherche"
   type="search"
   class="recherche"
   placeholder="Rechercher par nom…"
+  aria-label="Rechercher un membre par nom"
   [value]="recherche()"
   (input)="recherche.set(champRecherche.value)"
+/>
 />
 
 <div class="tableau-conteneur">
